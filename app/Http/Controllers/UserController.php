@@ -102,6 +102,13 @@ class UserController extends Controller
     return redirect('tambah')->with('success', 'Akun Admin Berhasil di Ubah');
 }
 
+    public function destroy(Request $request, User $data, $id){
+
+        $data = User::findOrFail($id);
+        $data->delete();
+        return redirect('/tambah')->with('success', 'Akun Admin Berhasil di Hapus');
+    }
+
     public function profil() {
         $data = User::with(['siswa', 'guru'])->where('nis', auth()->user()->nis)->first();
     
@@ -111,13 +118,6 @@ class UserController extends Controller
         ]);
     }
     
-
-    public function destroy(Request $request, User $data, $id){
-
-        $data = User::findOrFail($id);
-        $data->delete();
-        return redirect('/tambah')->with('success', 'Akun Admin Berhasil di Hapus');
-    }
 
        
         public function search(Request $request)

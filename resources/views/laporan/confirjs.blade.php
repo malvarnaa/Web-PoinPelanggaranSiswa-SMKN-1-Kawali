@@ -34,14 +34,14 @@
     #confirm-selection-btn {
         width: 100%;
         margin-top: 10px;
-        background-color: #266278;
+        background-color: #4F709C;
         color: white; 
     }
 
    
     .btn-custom,
     .btn-custom:hover {
-        background-color: #266278 !important;
+        background-color: #4F709C !important;
         color: white !important;
         border: none;
     }

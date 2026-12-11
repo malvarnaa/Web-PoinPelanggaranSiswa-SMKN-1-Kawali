@@ -67,15 +67,29 @@
                         <a class="nav-link dropdown-toggle" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             {{ Auth::user()->name }}
                         </a>
-                            <ul class="dropdown-menu" aria-labelledby="userDropdown">
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('profile') }}">Profile</a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('logout') }}">Logout</a>
-                                </li>
-                            
-                            </ul>
+                        <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                            <li>
+                                <a class="dropdown-item" href="{{ route('profile') }}">Profile</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('logout') }}">Logout</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" 
+                                   href="
+                                   @if(auth()->user()->role == 'admin')
+                                       /dashboard/admin
+                                   @elseif(auth()->user()->role == 'guru')
+                                       /dashboard/guru
+                                   @elseif(auth()->user()->role == 'petugas')
+                                       /dashboard/petugas
+                                   @elseif(auth()->user()->role == 'siswa')
+                                       /dashboard/siswa
+                                   @endif">
+                                   Dashboard
+                                </a>
+                            </li>
+                        </ul>
                     </li>
                 @endif 
                     @guest
